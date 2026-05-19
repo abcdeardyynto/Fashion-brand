@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA KNITWEAR | Kemewahan Rajutan Sempurna</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Segoe UI', serif;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            color: #f5f5f3;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- VARIABLES --- */
+        :root {
+            --gold: #d4af37;
+            --dark-gold: #aa841b;
+            --charcoal: #161616;
+            --pure-black: #0b0b0b;
+            --white-ivory: #f5f5f3;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 11, 11, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+
+        .cart-icon {
+            font-size: 18px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(11, 11, 11, 0.6), rgba(11, 11, 11, 0.9)), 
+                        url('https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?q=80&w=1972&auto=format&fit=crop') no-repeat center center/cover;
+            /* Placeholder gambar kain rajutan premium hangat */
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 400;
+            letter-spacing: 6px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--gold);
+            display: block;
+            font-size: 75px;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            color: #b5b5b5;
+            font-weight: 300;
+        }
+
+        .btn-gold {
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold);
+            color: var(--pure-black);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- BRAND PHILOSOPHY --- */
+        .philosophy {
+            padding: 100px 15%;
+            text-align: center;
+            background-color: var(--charcoal);
+        }
+
+        .philosophy h2 {
+            font-size: 32px;
+            color: var(--gold);
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+        }
+
+        .philosophy p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #cccccc;
+            font-style: italic;
+        }
+
+        /* --- FEATURED PRODUCTS --- */
+        .products {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-title ::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 15px auto 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1max));
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .product-card {
+            background: var(--charcoal);
+            border: 1px solid rgba(212, 175, 55, 0.05);
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        /* Simulasi Gambar Produk Mewah dengan Unsplash */
+        .p1 { background-image: url('https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?q=80&w=600&auto=format&fit=crop'); }
+        .p2 { background-image: url('https://images.unsplash.com/photo-1574164904299-3a102b110380?q=80&w=600&auto=format&fit=crop'); }
+        .p3 { background-image: url('https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=600&auto=format&fit=crop'); }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .product-tag {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .product-price {
+            font-size: 16px;
+            color: #e0e0e0;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--pure-black);
+            padding: 60px 8% 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            font-size: 12px;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 40px; }
+            .hero-content h1 span { font-size: 50px; }
+            nav { display: none; } /* Sembunyikan nav biasa di mobile untuk kesederhanaan template */
+            .philosophy { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">Aura</div>
+        <nav>
+            <ul>
+                <li><a href="#">Koleksi</a></li>
+                <li><a href="#">Kisah Kami</a></li>
+                <li><a href="#">Karya Seni</a></li>
+                <li><a href="#">Kontak</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon">TAS (0)</div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <p>Koleksi Musim Dingin Premium</p>
+            <h1>Kemewahan Rajutan <span>Mahakarya Abadi</span></h1>
+            <p>Dibuat dari 100% Serat Kashmir Pilihan.</p>
+            <button class="btn-gold" onclick="window.scrollTo({top: 800, behavior: 'smooth'});">Jelajahi Koleksi</button>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY -->
+    <section class="philosophy">
+        <h2>"Lebih dari Sekadar Pakaian, Ini Adalah Warisan."</h2>
+        <p>Setiap benang ditenun dengan presisi tinggi oleh tangan para ahli pembuat kain, menghadirkan kehangatan yang megah dan siluet elegan yang memancarkan aura wibawa sejati di setiap detiknya.</p>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="products">
+        <div class="section-title">
+            <h2>Koleksi Terkini</h2>
+        </div>
+        
+        <div class="product-grid">
+            <!-- Produk 1 -->
+            <div class="product-card">
+                <div class="https://i.postimg.cc/KzMc9rZ9/produk-5.jpg"</div>
+                <div class="product-info">
+                    <span class="product-tag">Limitid edition</span>
+                    <h3 class="product-title">Jacket Calle Red</h3>
+                    <p class="product-price">Rp 2.000.000</p>
+                </div>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="product-card">
+                <div class="https://i.postimg.cc/qMbf36r8/produk-7.jpg"></div>
+                <div class="product-info">
+                    <span class="product-tag">Limited edition</span>
+                    <h3 class="product-title">Jacket Calle Blue</h3>
+                    <p class="product-price">Rp 2.000.000</p>
+                </div>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="product-card">
+                <div class="https://i.postimg.cc/x1cwyjjv/produk-3.jpg"></div>
+                <div class="product-info">
+                    <span class="product-tag">Limited edition</span>
+                    <h3 class="product-title">Knitwear Dust la Stela</h3>
+                    <p class="product-price">Rp 1.900.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Produk 4 -->
+            <div class="product-card">
+                <div class="https://i.postimg.cc/bws7HYYB/produk-4.jpg"></div>
+                <div class="product-info">
+                    <span class="product-tag">Limited edition</span>
+                    <h3 class="product-title">Knitwear Tanksinsomnia Blue</h3>
+                    <p class="product-price">Rp 400.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  <!-- Produk 5 -->
+            <div class="product-card">
+                <div class="https://i.postimg.cc/T3pzq220/produk-1.jpg"></div>
+                <div class="product-info">
+                    <span class="product-tag">Limited edition</span>
+                    <h3 class="product-title">Knitwear Tanksinsomnia Blue</h3>
+                    <p class="product-price">Rp 400.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Produk 6 -->
+            <div class="product-card">
+                <div class="https://i.postimg.cc/kGPSw5dq/produk-2.jpg"></div>
+                <div class="product-info">
+                    <span class="product-tag">Limited edition</span>
+                    <h3 class="product-title">Knitwear Tanksinsomnia Red</h3>
+                    <p class="product-price">Rp 450.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Produk 7 -->
+            <div class="product-card">
+                <div class="https://i.postimg.cc/x1cwyjjv/produk-3.jpg"></div>
+                <div class="product-info">
+                    <span class="product-tag">Limited edition</span>
+                    <h3 class="product-title">Knitwear Dust la Stela Red</h3>
+                    <p class="product-price">Rp 1.900.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Produk 8 -->
+            <div class="product-card">
+                <div class="https://i.postimg.cc/FH7MgFFg/produk-8.jpg"></div>
+                <div class="product-info">
+                    <span class="product-tag">Limited edition</span>
+                    <h3 class="product-title">Hodie CHMB black</h3>
+                    <p class="product-price">Rp 1.500.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">AURA KNITWEAR</div>
+        <div class="footer-links">
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Syarat & Ketentuan</a>
+            <a href="#">Layanan Pelanggan Premium</a>
+        </div>
+        <p class="copyright">&copy; 2026 AURA Inc. All Rights Reserved. Didesain untuk Kemegahan Mutlak.</p>
+    </footer>
+
+</body>
+</html>
